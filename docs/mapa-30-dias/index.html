@@ -137,7 +137,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <span class="credit">Carl Rogers · tradução livre</span>
     <h1>Comece pela clínica que você tem hoje.</h1>
     <p class="lead">Um diagnóstico com perguntas feitas para a clínica na ACP. Suas respostas dão origem a um Mapa da sua realidade e a um plano de ação de 30 dias.</p>
-    <div class="actions"><a class="button" href="#comprar">Quero meu Mapa</a><span class="price">R$ 47,90 · pagamento único</span></div>
+    <div class="actions"><a class="button" href="#comprar">Quero meu Mapa</a><span class="price">R$ 57,90 · pagamento único</span></div>
   </div>
   <div class="video-card">
     <div class="topline"><span>INDIA / Por dentro</span><span>Vídeo</span></div>
@@ -164,18 +164,18 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <span class="kicker">Mapa + Aula</span>
     <h3>Quer aprofundar esse tema?</h3>
     <p>Tenha acesso à aula completa Posicionamento &amp; Valor + seu Mapa de 30 Dias para a Clínica ACP em uma condição especial.</p>
-    <ul><li>Mapa de 30 Dias — R$ 47,90</li><li>Aula Posicionamento &amp; Valor — R$ 87,00</li></ul>
-    <p class="de">Separadamente: <s>R$ 134,90</s></p>
+    <ul><li>Mapa de 30 Dias — R$ 57,90</li><li>Aula Posicionamento &amp; Valor — R$ 87,00</li></ul>
+    <p class="de">Separadamente: <s>R$ 144,90</s></p>
     <div class="amount">R$ 97,00</div>
     <a class="button" id="ctaCombo">QUERO O MAPA + AULA POR R$ 97</a>
-    <a class="so-mapa" href="#comprar">Quero somente meu Mapa por R$ 47,90</a>
+    <a class="so-mapa" href="#comprar">Quero somente meu Mapa por R$ 57,90</a>
   </div>
 </div></section>
 
 <section id="mapa" class="features"><div class="wrap">
   <div class="intro"><span class="kicker">O que acontece na prática</span><h2>Do diagnóstico ao plano.</h2><p>Uma sequência objetiva para transformar respostas em direção.</p></div>
   <div class="four-grid">
-    <div class="feature"><span class="number">01</span><h3>Acesso</h3><p>Você paga. Eu confirmo e libero sua entrada na plataforma.</p></div>
+    <div class="feature"><span class="number">01</span><h3>Acesso</h3><p>Pagamento direto no Pix ou no cartão. Depois é só entrar na plataforma e começar.</p></div>
     <div class="feature"><span class="number">02</span><h3>Diagnóstico</h3><p>Perguntas sobre agenda, serviços, finanças e captação na clínica ACP.</p></div>
     <div class="feature"><span class="number">03</span><h3>Mapa</h3><p>Uma leitura da sua realidade e da prioridade indicada pelas respostas.</p></div>
     <div class="feature"><span class="number">04</span><h3>30 dias</h3><p>Um plano de ação e conteúdos relacionados ao seu momento.</p></div>
@@ -216,10 +216,10 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <div><span class="kicker">Seu Mapa de 30 Dias</span><h2>Um ponto de partida para a sua clínica.</h2><p>Diagnóstico, Mapa e plano de ação. Sem precisar entrar agora em um acompanhamento.</p></div>
   <div class="offer-card">
     <span class="kicker">Pagamento único</span>
-    <div class="amount">R$ 47,90</div>
+    <div class="amount">R$ 57,90</div>
     <ul><li>Diagnóstico feito para a clínica na ACP</li><li>Mapa conforme suas respostas</li><li>Plano de ação de 30 dias</li></ul>
     <a class="button" href="../compra/index.html" id="ctaCompra">Quero meu Mapa</a>
-    <small>Eu confirmo o pagamento e libero seu acesso.</small>
+    <small>Pix ou cartão, direto no checkout.</small>
   </div>
 </div></section>
 </main>
@@ -227,6 +227,15 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <script type="module">
 import { montarCabecalhoPublico } from '../assets/js/site-header.js';
+import { CHECKOUT_MAPA_URL } from '../assets/js/site-config.js';
+
+// Checkout direto: com o link preenchido em site-config.js, todos os botões
+// "Quero meu Mapa" levam direto ao pagamento (Pix/cartão). Vazio, seguem para /compra.
+if (CHECKOUT_MAPA_URL) {
+  document.querySelectorAll('a[href="#comprar"], #ctaCompra').forEach((a) => {
+    a.href = CHECKOUT_MAPA_URL; a.target = '_blank'; a.rel = 'noopener';
+  });
+}
 montarCabecalhoPublico({ container: document.getElementById('cabecalhoPublico'), rootPath: '..', paginaAtual: 'mapa-30-dias' });
 
 // Posicionamento & Valor: preencha para ativar o vídeo e a oferta Mapa + Aula.

@@ -87,6 +87,12 @@
   #cabecalhoPublico{--ph-bg:var(--creme);--ph-ink:var(--verde-escuro);--ph-accent:var(--terracota)}
   #cabecalhoPublico .ph-header{border-bottom:1px solid var(--creme-linha)}
   [hidden]{display:none !important;}
+  .exemplo-card{background:#fff;border:1px solid var(--creme-linha,#e6dfd2);border-left:4px solid var(--terracota,#9a5b34);border-radius:14px;padding:18px 22px;margin:0 0 22px}
+  .exemplo-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fdfaf4;background:var(--terracota,#9a5b34);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .exemplo-texto{margin:0 0 6px;font-size:15px;color:#4b5148;line-height:1.5}
+  .exemplo-valor{font-family:Georgia,serif;font-size:30px;font-weight:700;color:var(--verde-escuro,#173f31)}
+  .exemplo-valor small{display:block;margin-top:2px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;color:#4b5148}
+  .exemplo-nota{margin:8px 0 0;font-size:13.5px;color:#6b6f66}
 </style>
 </head>
 <body>
@@ -102,6 +108,14 @@
   </header>
 
   <div id="areaPerguntas">
+    <!-- Exemplo pronto: a página já abre mostrando um resultado calculado com os
+         números de exemplo (os mesmos que vêm preenchidos nas perguntas). -->
+    <div class="exemplo-card" id="exemploCard" aria-live="polite">
+      <div class="exemplo-tag">Exemplo</div>
+      <p class="exemplo-texto" id="exemploTexto"></p>
+      <div class="exemplo-valor" id="exemploValor"></div>
+      <p class="exemplo-nota">As perguntas abaixo já vêm com esses números. Troque pelos seus e descubra o seu valor.</p>
+    </div>
     <div class="progress-wrap">
       <div class="progress-label" id="progressoLabel">Pergunta 1 de 6</div>
       <div class="progress-bar"><div class="progress-fill" id="progressoFill" style="width:16.67%"></div></div>
@@ -116,14 +130,14 @@
       <div class="comparativo" id="comparativo"></div>
       <div class="hora" id="valorHora"></div>
       <div class="breakdown">
-        <div class="k">Pró-labore</div><div class="v" id="bd-prolabore">R$ 0</div>
-        <div class="k">Provisão 13º (8,33%)</div><div class="v" id="bd-decimo">R$ 0</div>
-        <div class="k">Provisão férias (11,11%)</div><div class="v" id="bd-ferias">R$ 0</div>
-        <div class="k">Custos fixos</div><div class="v" id="bd-custos">R$ 0</div>
-        <div class="k" id="bd-inss-k" hidden>INSS do pró-labore (11%)</div><div class="v" id="bd-inss" hidden>R$ 0</div>
-        <div class="k" id="bd-reserva-k">Reserva técnica / impostos</div><div class="v" id="bd-reserva">R$ 0</div>
-        <div class="k">Caixa da empresa (10%)</div><div class="v" id="bd-margem">R$ 0</div>
-        <div class="k total">Faturamento mínimo/mês</div><div class="v total" id="bd-total">R$ 0</div>
+        <div class="k">Pró-labore</div><div class="v" id="bd-prolabore">—</div>
+        <div class="k">Provisão 13º (8,33%)</div><div class="v" id="bd-decimo">—</div>
+        <div class="k">Provisão férias (11,11%)</div><div class="v" id="bd-ferias">—</div>
+        <div class="k">Custos fixos</div><div class="v" id="bd-custos">—</div>
+        <div class="k" id="bd-inss-k" hidden>INSS do pró-labore (11%)</div><div class="v" id="bd-inss" hidden>—</div>
+        <div class="k" id="bd-reserva-k">Reserva técnica / impostos</div><div class="v" id="bd-reserva">—</div>
+        <div class="k">Caixa da empresa (10%)</div><div class="v" id="bd-margem">—</div>
+        <div class="k total">Faturamento mínimo/mês</div><div class="v total" id="bd-total">—</div>
       </div>
 
       <div class="alert" id="alertBox" hidden></div>
@@ -402,6 +416,16 @@ document.getElementById('btnNovaSimulacao').addEventListener('click', () => {
   document.getElementById('areaPerguntas').hidden = false;
   renderPergunta();
 });
+
+function renderExemplo() {
+  const ex = defaultAnswers();
+  const r = conta(ex);
+  const n = (v) => Number(v).toLocaleString('pt-BR');
+  document.getElementById('exemploTexto').textContent =
+    `Uma psicóloga que quer ganhar ${fmt(ex.prolabore)} por mês, tem ${fmt(ex.custosFixos)} de custos fixos e atende ${n(ex.sessoesSemana)} sessões por semana precisa cobrar:`;
+  document.getElementById('exemploValor').innerHTML = `${fmt(r.sess)} <small>por sessão · faturamento mínimo de ${fmt(r.fat)}/mês</small>`;
+}
+renderExemplo();
 
 (async () => {
   // Se voltamos de um redirecionamento de login com um rascunho já completo,

@@ -95,10 +95,10 @@ dialog.fm::backdrop{background:rgba(20,40,32,.55)}
 <div class="p"><div class="av t">IA</div><div><small>ESTRATEGISTA DE NEGÓCIOS</small><h4>Índia Araújo</h4><p>Especialista em gestão e estratégia para clínicas e profissionais da saúde.</p></div></div>
 </div></section>
 
-<div class="next" id="proxima"><div class="im"></div><div class="in"><div class="k">PRÓXIMA EDIÇÃO</div><h2>Guarde um lugar na roda.</h2>
-<p>As vagas são limitadas para manter a conversa próxima. Deixe seu contato e avisamos a data em primeira mão.</p>
-<div class="meta"><span class="chip">Data em breve</span><span class="chip">Fortaleza</span><span class="chip">Vagas limitadas</span></div>
-<a class="btn" href="#proxima" data-abrir="contratar">Contratar edição →</a><div class="note">Respondemos pelo WhatsApp</div></div></div>
+<div class="next" id="proxima"><div class="im"></div><div class="in"><div class="k">PRÓXIMA EDIÇÃO · LISTA DE ESPERA</div><h2>Guarde um lugar na roda.</h2>
+<p id="proximaTexto">A próxima edição acontece em Fortaleza, presencial, com transmissão online para quem estiver em outra cidade. A data ainda não foi definida: entre na lista de espera e avisamos em primeira mão.</p>
+<div class="meta"><span class="chip" id="proximaData">Data a confirmar</span><span class="chip">Presencial em Fortaleza</span><span class="chip">Online</span><span class="chip">Vagas limitadas</span></div>
+<a class="btn" href="#proxima" data-abrir="participar" id="btnListaEspera">Entrar na lista de espera →</a><div class="note">Respondemos pelo WhatsApp · Quer levar o Café para o seu grupo ou instituição? <a href="#proxima" data-abrir="contratar">Contratar uma edição</a></div></div></div>
 </div>
 <dialog class="fm" id="formCafe" aria-labelledby="fmTitulo"><div class="in" id="fmCorpo">
 <button type="button" class="x" id="fmFechar" aria-label="Fechar">×</button>
@@ -122,6 +122,15 @@ dialog.fm::backdrop{background:rgba(20,40,32,.55)}
 </form></div></dialog>
 <script type="module">
 import { EMAIL_INSCRICOES } from '../assets/js/site-config.js';
+
+// Quando a data da próxima edição for definida, preencha aqui (ex.: '14/03 · sábado · 9h às 12h').
+// Vazio = a página mostra "Data a confirmar" e o botão de lista de espera.
+const PROXIMA_DATA = '';
+if (PROXIMA_DATA) {
+  document.getElementById('proximaData').textContent = PROXIMA_DATA;
+  document.getElementById('proximaTexto').textContent = 'Presencial em Fortaleza, com transmissão online para quem estiver em outra cidade. As vagas são limitadas para manter a conversa próxima.';
+  document.getElementById('btnListaEspera').textContent = 'Garantir minha vaga →';
+}
 
 // "Quero participar" e "Contratar edição" abrem o mesmo formulário, já com a
 // opção marcada. O envio vai pelo FormSubmit para EMAIL_INSCRICOES (igual às Aulas).
