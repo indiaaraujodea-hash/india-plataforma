@@ -19,7 +19,7 @@ export const TIKTOK_URL = "https://tiktok.com/@indiaaa888";
 // Enquanto um link estiver vazio, a página correspondente continua no fluxo antigo
 // (Mapa: página /compra com Pix manual; Rede: WhatsApp da Marissa), para nunca
 // mostrar um botão quebrado. Preenchido, o botão leva direto ao checkout.
-export const CHECKOUT_MAPA_URL = "";        // Mapa de 30 Dias — R$ 57,90
+export const CHECKOUT_MAPA_URL = "";        // Mapa de 30 Dias — R$ 52,90
 export const CHECKOUT_REDE_MENSAL_URL = ""; // Rede Fortalecer — mensal, R$ 98,90/mês
 export const CHECKOUT_REDE_3M_URL = "";     // Rede Fortalecer — 3 meses, 3x R$ 89,90
 export const CHECKOUT_REDE_6M_URL = "";     // Rede Fortalecer — 6 meses, 6x R$ 79,90
