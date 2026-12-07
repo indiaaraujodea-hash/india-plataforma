@@ -37,6 +37,14 @@
   .hero-ctas .hero-calc .badge{position:absolute;top:-8px;right:10px;font-size:8.5px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 }
 .hero-ctas .hero-calc{margin-top:0}
+.landing-copy .hero-eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota,#9a5b34);margin:0 0 14px;max-width:none}
+.landing-copy .hero-para{font-size:17px;margin:14px 0 0;max-width:620px}
+/* CTA secundário (Rede): contorno, para o da calculadora ser o principal */
+.hero-calc.secundario{background:transparent;color:var(--ink-green,#173f31);border:2px solid var(--ink-green,#173f31);box-shadow:none}
+.hero-calc.secundario:hover{background:rgba(23,63,49,.06);box-shadow:none}
+.landing-copy .hero-prova{font-size:15px;margin:18px 0 0;color:#4b5148}
+.landing-copy .hero-prova b{color:var(--green,#173f31)}
+.hero-mapa{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--terracota,#9a5b34)}
 .hero-calc.mapa{background:var(--ink-green,#173f31);box-shadow:0 6px 18px rgba(23,63,49,.25)}
 .hero-calc.mapa .badge{color:var(--ink-green,#173f31)}
 @media(max-width:400px){.hero-calc{gap:7px;font-size:12px;padding:12px 12px 12px 14px;max-width:100%}.hero-calc svg{width:16px;height:16px}.hero-calc .badge{font-size:9px;padding:3px 7px}}
@@ -80,7 +88,7 @@
 }
 /* card Mentoria: foto e texto no mesmo bege do fundo da foto */
 .product-card.mentoria{background:#e9e0d6}
-/* card Formação: animação da roda em loop (os vídeos das aulas ficam na página /aulas) */
+/* card Aulas: animação da roda em loop (os vídeos das aulas ficam na página /aulas) */
 .product-card .photo.p7{background:#ececea;position:relative;overflow:hidden;align-items:stretch;justify-content:stretch}
 .product-card .photo.p7 .video-card{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%}
 /* mesma grade vertical nos 3 cards: cada linha (etiqueta/título/texto/lista)
@@ -94,7 +102,7 @@
 @media(max-width:640px){.product-card .kicker,.product-card h3,.product-card .body>p,.product-card ul{min-height:0}}
 .product-card .cta{margin-top:auto;white-space:nowrap;font-size:15px;padding:14px 10px}
 .product-card.mentoria .cta{background:var(--ink-green2,#1f4a3a)}
-.product-card.formacao .cta{background:var(--terracota,#9a5b34)}
+.product-card.aulas .cta{background:var(--terracota,#9a5b34)}
 .product-card.evento .cta{background:var(--terracota,#9a5b34)}
 .product-card.fortalecer .cta{background:var(--ink-green2,#1f4a3a)}
 .product-card .photo.p10{background-image:url('../assets/img/rede-fortalecer-card.jpg');background-position:50% 22%}
@@ -117,20 +125,24 @@
 <div class="landing-hero">
 
   <div class="landing-copy">
-    <h1>Centro de Desenvolvimento de Negócio da Clínica ACP</h1>
-    <p class="hero-lede">O solo fértil para ela florescer</p>
+    <p class="hero-eyebrow">Centro de Desenvolvimento de Negócio da Clínica ACP</p>
+    <h1>Eu não sou psicóloga. Sou gestora de negócios.</h1>
+    <p class="hero-lede">Você conhece a clínica. Eu ajudo você a enxergar o negócio que a sustenta.</p>
+    <p class="hero-para">Para psicólogas da Abordagem Centrada na Pessoa que atendem bem, mas ainda sentem a clínica instável: agenda que oscila, preço definido no chute e dúvida sobre o próximo passo.</p>
+    <p class="hero-para"><b>O resultado:</b> um preço de sessão que sustenta a sua vida, uma agenda mais previsível e clareza do que fazer agora, sem abrir mão da ética e do cuidado.</p>
     <div class="hero-ctas">
       <a class="hero-calc" href="../calculadora/index.html">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
         <span>Calcule o preço da sua sessão</span>
         <span class="badge">Grátis</span>
       </a>
-      <a class="hero-calc mapa" href="../mapa-30-dias/index.html" id="ctaClinica">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V10M12 21V4M18 21v-7"/></svg>
-        <span>Descobrir meus próximos passos</span>
-        <span class="badge">Meu Mapa</span>
+      <a class="hero-calc secundario" href="../rede-fortalecer/index.html" id="ctaRedeHero">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-3.9 2.8-6.5 7-6.5 0 4.2-2.8 6.5-7 6.5z"/><path d="M12 13.5c0-3.3-2.4-5.5-6-5.5 0 3.5 2.4 5.5 6 5.5z"/></svg>
+        <span>Conhecer a Rede Fortalecer</span>
       </a>
     </div>
+    <p class="hero-prova"><b>22 psicólogas</b> participaram da 1ª roda com a gente.</p>
+    <a class="hero-mapa" href="../mapa-30-dias/index.html" id="ctaClinica">Quer um plano para a sua clínica? Conheça o Meu Mapa de 30 Dias →</a>
   </div>
 
   <nav class="quick-access" aria-label="Acesso rápido aos produtos">
@@ -163,7 +175,6 @@
     </div>
 
     <div class="product-card fortalecer" id="fortalecer">
-      <span class="selo-comece">Pioneiras até 14/10</span>
       <div class="photo p10" role="img" aria-label="Marissa Lima e India Araújo de costas uma para a outra, sorrindo"></div>
       <div class="body">
         <div class="kicker">Pertencer</div>
@@ -172,8 +183,7 @@
       </div>
     </div>
 
-    <div class="product-card formacao">
-      <span class="selo-comece">Em breve</span>
+    <div class="product-card aulas">
       <div class="photo p7">
         <video class="video-card" poster="../assets/img/aulas-roda-poster.jpg"
                autoplay muted loop playsinline preload="metadata"
@@ -184,7 +194,7 @@
       </div>
       <div class="body">
         <div class="kicker">Aprender</div>
-        <h3>Formação</h3>
+        <h3>Aulas</h3>
         <a class="cta" href="../aulas/index.html" id="ctaAulas">Assistir às aulas →</a>
       </div>
     </div>
