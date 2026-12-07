@@ -76,6 +76,12 @@ section{padding:92px 0}section[id]{scroll-margin-top:84px}
 .offer-card ul{padding-left:18px;margin:0 0 24px}.offer-card li{padding:4px 0;font-size:14px}.offer-card li::marker{color:var(--gold)}
 .offer-card .button{width:100%}
 .offer-card small{display:block;text-align:center;margin-top:12px;color:var(--muted)}
+.pix-mapa{border-top:1px solid var(--line);padding-top:18px;margin:0 0 20px}
+.pix-mapa img{display:block;width:100%;max-width:260px;height:auto;margin:10px auto 16px;border:1px solid var(--line)}
+.pix-mapa label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pix-box{display:flex;gap:10px;align-items:center;background:var(--ivory);border:1px solid var(--line);padding:10px}
+.pix-box code{flex:1;min-width:0;font:11px/1.4 'Courier New',monospace;word-break:break-all;color:var(--ink)}
+.pix-box button{flex-shrink:0;border:0;background:var(--green);color:#fff;font:700 13px Arial,sans-serif;padding:9px 14px;cursor:pointer}
 
 /* gancho no alto da página, antes do topo: o topo vem logo abaixo */
 .gancho{padding-bottom:0}
@@ -137,7 +143,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <span class="credit">Carl Rogers · tradução livre</span>
     <h1>Comece pela clínica que você tem hoje.</h1>
     <p class="lead">Um diagnóstico com perguntas feitas para a clínica na ACP. Suas respostas dão origem a um Mapa da sua realidade e a um plano de ação de 30 dias.</p>
-    <div class="actions"><a class="button" href="#comprar">Quero meu Mapa</a><span class="price">R$ 49,90 · pagamento único</span></div>
+    <div class="actions"><a class="button" href="#comprar">Quero meu Mapa</a><span class="price">R$ 47,90 · pagamento único</span></div>
   </div>
   <div class="video-card">
     <div class="topline"><span>INDIA / Por dentro</span><span>Vídeo</span></div>
@@ -164,11 +170,11 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <span class="kicker">Mapa + Aula</span>
     <h3>Quer aprofundar esse tema?</h3>
     <p>Tenha acesso à aula completa Posicionamento &amp; Valor + seu Mapa de 30 Dias para a Clínica ACP em uma condição especial.</p>
-    <ul><li>Mapa de 30 Dias — R$ 49,90</li><li>Aula Posicionamento &amp; Valor — R$ 82,90</li></ul>
-    <p class="de">Separadamente: <s>R$ 132,80</s></p>
+    <ul><li>Mapa de 30 Dias — R$ 47,90</li><li>Aula Posicionamento &amp; Valor — R$ 82,90</li></ul>
+    <p class="de">Separadamente: <s>R$ 130,80</s></p>
     <div class="amount">R$ 97,00</div>
     <a class="button" id="ctaCombo">QUERO O MAPA + AULA POR R$ 97</a>
-    <a class="so-mapa" href="#comprar">Quero somente meu Mapa por R$ 49,90</a>
+    <a class="so-mapa" href="#comprar">Quero somente meu Mapa por R$ 47,90</a>
   </div>
 </div></section>
 
@@ -205,7 +211,6 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <h2>Clareza não é cobrança.</h2>
     <p>Criei este espaço para que você consiga olhar para sua clínica sem se medir pelo lugar onde acha que deveria estar.</p>
     <p>O Mapa mostra o que as suas respostas revelam hoje, ajuda a reconhecer uma prioridade e organiza o começo da ação. Pode ser o seu ponto de partida, mesmo antes de uma mentoria.</p>
-    <p><b>Eu não sou psicóloga. Sou gestora de negócios.</b></p>
     <p>Minha trajetória profissional passou por estratégia, comercial, liderança e expansão, incluindo atuação como Head de Expansão em uma multinacional. Há cerca de um ano, atuo diretamente com psicólogas da Abordagem Centrada na Pessoa, trazendo a lente da gestão para a sustentabilidade da clínica.</p>
     <p class="quote">Você conhece a clínica. Eu ajudo você a enxergar o negócio que a sustenta.</p>
     <a class="button" href="#comprar">Quero meu Mapa</a>
@@ -216,10 +221,16 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <div><span class="kicker">Seu Mapa de 30 Dias</span><h2>Um ponto de partida para a sua clínica.</h2><p>Diagnóstico, Mapa e plano de ação. Sem precisar entrar agora em um acompanhamento.</p></div>
   <div class="offer-card">
     <span class="kicker">Pagamento único</span>
-    <div class="amount">R$ 49,90</div>
+    <div class="amount">R$ 47,90</div>
     <ul><li>Diagnóstico feito para a clínica na ACP</li><li>Mapa conforme suas respostas</li><li>Plano de ação de 30 dias</li></ul>
-    <a class="button" href="../compra/index.html" id="ctaCompra">Quero meu Mapa</a>
-    <small>Eu confirmo o pagamento e libero seu acesso.</small>
+    <div class="pix-mapa">
+      <span class="kicker">Pague no Pix</span>
+      <img src="../assets/img/pix-qrcode.jpg" width="944" height="1133" alt="QR Code Pix de R$ 47,90 — India Araujo de Almeida" loading="lazy">
+      <label for="pixMapaCodigo">Pix copia e cola</label>
+      <div class="pix-box"><code id="pixMapaCodigo">00020126620014br.gov.bcb.pix0114+55439842576690222Clinica de valor -Mapa520400005303986540547.905802BR5923India Araujo de Almeida6006Brasil62290525202609240007U83FET09F6BRR6304E0AE</code><button type="button" id="btnCopiarPixMapa">Copiar código</button></div>
+    </div>
+    <a class="button" href="../compra/index.html" id="ctaCompra">Já paguei: liberar meu acesso</a>
+    <small>Depois do Pix, clique no botão acima e informe seus dados. Eu confirmo o pagamento e libero seu acesso.</small>
   </div>
 </div></section>
 </main>
@@ -237,6 +248,12 @@ if (VIDEO_POSICIONAMENTO) {
   document.querySelector('#videoValor video').src = VIDEO_POSICIONAMENTO;
   document.getElementById('videoValor').hidden = false;
 }
+document.getElementById('btnCopiarPixMapa').addEventListener('click', async (e) => {
+  const codigo = document.getElementById('pixMapaCodigo').textContent.trim();
+  try { await navigator.clipboard.writeText(codigo); }
+  catch { const t = document.createElement('textarea'); t.value = codigo; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  e.target.textContent = 'Copiado!'; setTimeout(() => { e.target.textContent = 'Copiar código'; }, 2000);
+});
 if (CHECKOUT_COMBO) {
   document.getElementById('ctaCombo').href = CHECKOUT_COMBO;
   document.getElementById('ofertaCombo').hidden = false;
