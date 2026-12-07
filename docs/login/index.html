@@ -155,6 +155,7 @@ import { supabase, avisarSupabaseNaoConfigurado } from '../assets/js/supabase-cl
 import { GOOGLE_AUTH_ENABLED } from '../assets/js/supabase-config.js';
 import { ativarToggleSenha } from '../assets/js/senha-toggle.js';
 import { montarCabecalhoPublico } from '../assets/js/site-header.js';
+import { avisarPorEmail } from '../assets/js/aviso-email.js';
 
 avisarSupabaseNaoConfigurado();
 ativarToggleSenha('loginSenha');
@@ -346,6 +347,12 @@ formCriar.addEventListener('submit', async (e) => {
     // qualquer rota de cadastro (calculadora, compra do Mapa ou direto),
     // já que todas passam por aqui. Melhor esforço: nunca trava o cadastro.
     try { await supabase.functions.invoke('notificar-novo-cadastro', { body: { id: data.user.id } }); } catch { /* melhor esforço */ }
+    // Aviso pelo FormSubmit (mesmo caminho do Café e das Aulas), que já chega no e-mail da India.
+    await avisarPorEmail('Novo cadastro na plataforma', {
+      Nome: nome,
+      'E-mail': email,
+      Origem: modoSimplificado ? 'Calculadora grátis' : modoCompra ? 'Compra do Mapa' : 'Cadastro direto',
+    });
   }
 
   if (!data.session) {
