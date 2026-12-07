@@ -389,6 +389,7 @@ body{background:var(--cream,#f7f3eb)}
 <script type="module">
 import { supabase, avisarSupabaseNaoConfigurado } from '../assets/js/supabase-client.js';
 import { CONTATO_URL, WHATSAPP_URL } from '../assets/js/site-config.js';
+import { avisarPorEmail } from '../assets/js/aviso-email.js';
 import { montarCabecalhoPublico } from '../assets/js/site-header.js';
 
 avisarSupabaseNaoConfigurado();
@@ -544,6 +545,18 @@ form.addEventListener('submit', async (e) => {
   supabase.functions.invoke('notificar-mentoria', { body: { id: idIntencao } })
     .then(({ error: erroFn }) => { if (erroFn) console.warn('Aviso por e-mail não enviado:', erroFn); })
     .catch((err) => console.warn('Aviso por e-mail não enviado:', err));
+  // Aviso pelo FormSubmit (mesmo caminho do Café e das Aulas), que já chega no e-mail da India.
+  avisarPorEmail('Mentoria Individual: nova intenção pelo site', {
+    Nome: dados.nome,
+    WhatsApp: dados.whatsapp ? '+' + dados.whatsapp : '',
+    'E-mail': dados.email,
+    Cidade: dados.cidade,
+    'Tempo de atuação': dados.tempo_atuacao,
+    'Atendimentos por semana': dados.atendimentos_semana,
+    'Faturamento mensal': dados.faturamento_mensal,
+    'Maior desafio': dados.maior_desafio,
+    'Como conheceu': dados.como_conheceu,
+  });
 
   document.getElementById('intencaoCard').innerHTML = `
     <div class="m-ok" role="status">
