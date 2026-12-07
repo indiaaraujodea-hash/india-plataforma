@@ -45,6 +45,7 @@ body{background:var(--cream,#f7f3eb)}
 /* cards arredondados (mesmo raio/sombra suave dos product-card) */
 .m-card{background:var(--cream-paper,#fdfaf4);border:1px solid var(--line-soft,#ecdfc9);border-radius:22px;padding:28px}
 .m-grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.m-grid2.m-unica{grid-template-columns:minmax(0,560px)}
 .m-lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .m-lista li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#3d463f;line-height:1.5}
 .m-lista li svg{flex-shrink:0;margin-top:2px;color:var(--terracota,#9a5b34)}
@@ -201,9 +202,9 @@ body{background:var(--cream,#f7f3eb)}
   <!-- 2.5 Modalidades -->
   <section class="m-sec">
     <div class="m-wrap">
-      <div class="eyebrow">Modalidades</div>
-      <h2>Escolha como quer caminhar</h2>
-      <div class="m-grid2">
+      <div class="eyebrow">Mentoria individual</div>
+      <h2>Um acompanhamento só seu</h2>
+      <div class="m-grid2 m-unica">
         <div class="m-card m-mod">
           <div class="kicker">Só seu</div>
           <h3>Individual</h3>
@@ -214,18 +215,6 @@ body{background:var(--cream,#f7f3eb)}
           </ul>
           <p class="m-preco">Investimento: <b>valor sob consulta</b></p>
           <button type="button" class="m-btn verde" data-modalidade="Individual">Quero a mentoria individual</button>
-        </div>
-        <div class="m-card m-mod">
-          <div class="kicker">Turmas pequenas</div>
-          <h3>Em grupo</h3>
-          <ul class="m-lista">
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Ciclo de 3 meses</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>6 encontros</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Até 2 horas por encontro</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><circle cx="17" cy="8" r="2.4"/><path d="M16 14.2c2.7.5 4.8 2.6 5 5.8"/></svg>Turmas pequenas</li>
-          </ul>
-          <p class="m-preco">Investimento da mentoria em grupo: <b>R$ 1.110 ou 3x de R$ 370</b></p>
-          <button type="button" class="m-btn" data-modalidade="Em grupo">Quero entrar no grupo</button>
         </div>
       </div>
     </div>
@@ -278,7 +267,6 @@ body{background:var(--cream,#f7f3eb)}
       <div class="faq">
         <details><summary>Preciso ter CNPJ?</summary><p>Não. A mentoria serve para quem é autônoma ou já tem CNPJ.</p></details>
         <details><summary>E se eu faltar a um encontro?</summary><p>Os encontros são gravados, e remarcações podem ser feitas com 24h de antecedência.</p></details>
-        <details><summary>Qual a diferença entre a individual e o grupo?</summary><p>Na individual, o acompanhamento é só seu. No grupo, você aprende também com a experiência de outras psicólogas.</p></details>
         <details><summary>Como faço para entrar?</summary><p>Preencha o formulário de intenção. Eu te chamo no WhatsApp para uma conversa e, se fizer sentido para nós duas, te envio o link de inscrição.</p></details>
       </div>
     </div>
@@ -348,13 +336,11 @@ body{background:var(--cream,#f7f3eb)}
               <textarea id="fDesafio" name="maior_desafio" maxlength="3000" required></textarea>
               <span class="erro-campo">Conte um pouco sobre o seu maior desafio.</span>
             </div>
-            <div class="form-field inteiro" id="campoModalidade">
+            <div class="form-field inteiro" id="campoModalidade" hidden>
               <fieldset>
                 <legend>Modalidade de interesse</legend>
                 <div class="m-opcoes">
-                  <label class="m-opcao"><input type="radio" name="modalidade" value="Individual" required><span>Individual</span></label>
-                  <label class="m-opcao"><input type="radio" name="modalidade" value="Em grupo"><span>Em grupo</span></label>
-                  <label class="m-opcao"><input type="radio" name="modalidade" value="Ainda não sei"><span>Ainda não sei</span></label>
+                  <label class="m-opcao"><input type="radio" name="modalidade" value="Individual" required checked><span>Individual</span></label>
                 </div>
               </fieldset>
               <span class="erro-campo">Escolha a modalidade de interesse.</span>
@@ -430,9 +416,8 @@ document.querySelectorAll('[data-modalidade]').forEach((btn) => btn.addEventList
   if (radio) { radio.checked = true; marcarValido(radio); }
   irParaFormulario(document.getElementById('fNome'));
 }));
-// Link externo com #intencao ou ?modalidade=individual|grupo
-const modalidadeUrl = { individual: 'Individual', grupo: 'Em grupo' }[new URLSearchParams(location.search).get('modalidade')];
-if (modalidadeUrl) form.querySelector(`input[name="modalidade"][value="${modalidadeUrl}"]`).checked = true;
+// Link externo com #intencao rola até o formulário
+// Só existe a modalidade Individual: o campo fica escondido e já marcado.
 
 // ---------- WhatsApp: máscara e normalização ----------
 const campoWhats = document.getElementById('fWhatsapp');

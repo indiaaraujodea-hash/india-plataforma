@@ -116,6 +116,17 @@
 .product-card .photo.p8{background:radial-gradient(circle at 50% 60%,#efe6d8 0,#e3d6c3 70%);color:var(--ink-green,#173f31)}
 .product-card.em-breve .cta{background:#d8cbb8;color:#5a4a3a;cursor:default;pointer-events:none}
 .landing-footer{background:var(--ink-green,#173f31)}
+/* destaque do Mapa de 30 Dias, entre o acesso rápido e os cards */
+.mapa-destaque{max-width:1352px;margin:0 auto 32px;margin-left:max(24px,calc((100% - 1352px)/2));margin-right:max(24px,calc((100% - 1352px)/2));background:var(--ink-green,#173f31);color:#f7f3eb;border-radius:22px;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mapa-destaque .md-kicker{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e3b98f}
+.mapa-destaque h2{font-family:Georgia,'Cambria',serif;font-weight:500;font-size:clamp(26px,3.4vw,36px);color:#fdfaf4;margin:6px 0 2px}
+.mapa-destaque p{margin:4px 0;color:#e7ece6;font-size:16px}
+.mapa-destaque .md-sub{font-family:Georgia,'Cambria',serif;font-style:italic;font-size:18px;color:#f7f3eb}
+.mapa-destaque .md-preco b{font-size:22px;color:#fdfaf4}
+.mapa-destaque .md-rede a{color:#e3b98f;font-weight:700}
+.mapa-destaque .md-cta{background:var(--terracota,#9a5b34);color:#fdfaf4;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;white-space:nowrap}
+.mapa-destaque .md-cta:hover{filter:brightness(1.08)}
+@media(max-width:640px){.mapa-destaque{padding:24px 22px}.mapa-destaque .md-cta{width:100%;text-align:center}}
 .landing-footer .flinks{gap:22px}
 </style>
 </head>
@@ -124,8 +135,7 @@
 <div class="landing-hero">
 
   <div class="landing-copy">
-    <h1>Centro de Desenvolvimento de Negócio da Clínica ACP</h1>
-    <p class="hero-lede">O solo fértil para ela florescer</p>
+    <h1>Você conhece a clínica. Eu ajudo você a enxergar o negócio que a sustenta.</h1>
     <p class="hero-para">Para psicólogas da Abordagem Centrada na Pessoa que atendem bem, mas ainda sentem a clínica instável: agenda que oscila, preço definido no chute e dúvida sobre o próximo passo.</p>
     <p class="hero-para"><b>O resultado:</b> um preço de sessão que sustenta a sua vida, uma agenda mais previsível e clareza do que fazer agora, sem abrir mão da ética e do cuidado.</p>
     <div class="hero-ctas">
@@ -140,7 +150,6 @@
       </a>
     </div>
     <p class="hero-prova"><b>22 psicólogas</b> participaram da 1ª roda com a gente.</p>
-    <a class="hero-mapa" href="../mapa-30-dias/index.html" id="ctaClinica">Quer um plano para a sua clínica? Conheça o Meu Mapa de 30 Dias →</a>
   </div>
 
   <nav class="quick-access" aria-label="Acesso rápido aos produtos">
@@ -161,6 +170,17 @@
       <span class="qa-label">Café, Clínica &amp; Negócios</span>
     </a>
   </nav>
+
+  <section class="mapa-destaque" aria-labelledby="mapaDestaqueTitulo">
+    <div class="md-texto">
+      <span class="md-kicker">Comece por aqui</span>
+      <h2 id="mapaDestaqueTitulo">Mapa de 30 Dias</h2>
+      <p class="md-sub">Diagnóstico + plano de ação</p>
+      <p class="md-preco"><b>R$ 47,90</b> · pagamento único via Pix</p>
+      <p class="md-rede">Ou grátis na <a href="../rede-fortalecer/index.html#planos">Rede de 6 meses</a>.</p>
+    </div>
+    <a class="md-cta" href="../mapa-30-dias/index.html" id="ctaClinica">Quero meu Mapa →</a>
+  </section>
 
   <div class="landing-cards" id="produtos">
     <div class="product-card mentoria">
