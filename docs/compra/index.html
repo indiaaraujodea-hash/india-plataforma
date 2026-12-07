@@ -193,10 +193,7 @@
 
 <script type="module">
 import { supabase, avisarSupabaseNaoConfigurado } from '../assets/js/supabase-client.js';
-import { WHATSAPP_URL, EDUZZ_CHECKOUT_URL, CHECKOUT_MAPA_URL } from '../assets/js/site-config.js';
-
-// Com o checkout direto configurado, esta página só encaminha para ele.
-if (CHECKOUT_MAPA_URL) location.replace(CHECKOUT_MAPA_URL);
+import { WHATSAPP_URL, EDUZZ_CHECKOUT_URL } from '../assets/js/site-config.js';
 import { montarCabecalhoPublico } from '../assets/js/site-header.js';
 
 avisarSupabaseNaoConfigurado();
