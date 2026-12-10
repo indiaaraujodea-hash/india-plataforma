@@ -195,6 +195,8 @@ function redesenharPrioridades() {
 function renderBlocoConteudo(b) {
   if (b.tipo === 'texto') return `<p>${b.texto}</p>`;
   if (b.tipo === 'pergunta') return `<p><i>${b.texto}</i></p>`;
+  if (b.tipo === 'secao') return `<div>${b.sobretitulo ? `<div class="small">${b.sobretitulo}</div>` : ''}${b.titulo ? `<b>${b.titulo}</b>` : ''}${(b.paragrafos || []).map((t) => `<p>${t}</p>`).join('')}</div>`;
+  if (b.tipo === 'simnao') return `<p>${b.texto}</p>`;
   if (b.tipo === 'checklist') return `<ul style="margin:4px 0;padding-left:18px">${(b.itens || []).map((it) => `<li>${it}</li>`).join('')}</ul>`;
   if (b.tipo === 'tabela') return `<table style="width:100%;border-collapse:collapse;margin-top:4px"><tr>${(b.colunas || []).map((c) => `<th style="border:1px solid var(--line);padding:4px;font-size:12px;text-align:left">${c}</th>`).join('')}</tr>${Array.from({ length: b.linhas_iniciais || 3 }).map(() => `<tr>${(b.colunas || []).map(() => `<td style="border:1px solid var(--line);padding:4px">&nbsp;</td>`).join('')}</tr>`).join('')}</table>`;
   return '';
@@ -203,6 +205,7 @@ function renderBlocoConteudo(b) {
 function renderBlocoResposta(b, i, respostaBlocos) {
   const r = (respostaBlocos && respostaBlocos[i]) || null;
   if (b.tipo === 'pergunta') return `<div class="small"><b>Resposta:</b> ${r != null ? r : '<i>ainda não respondeu</i>'}</div>`;
+  if (b.tipo === 'simnao') return `<div class="small"><b>Resposta:</b> ${r === 'sim' ? '<b style="color:#245744">Sim</b>' : r === 'nao' ? '<b style="color:#8a2020">Não</b>' : '<i>ainda não respondeu</i>'}</div>`;
   if (b.tipo === 'checklist') {
     const marcados = Array.isArray(r) ? r : [];
     return `<div class="small"><b>Marcados:</b> ${(b.itens || []).map((it, j) => `${marcados[j] ? '☑' : '☐'} ${it}`).join(' · ')}</div>`;
@@ -270,6 +273,7 @@ function blocoFormHtml(idx) {
         <select class="bloco-tipo">
           <option value="texto">Texto / instrução</option>
           <option value="pergunta">Pergunta</option>
+          <option value="simnao">Pergunta Sim/Não</option>
           <option value="checklist">Checklist</option>
           <option value="tabela">Tabela</option>
         </select>
@@ -282,8 +286,8 @@ function blocoFormHtml(idx) {
 function renderBlocoCampos(blocoEl) {
   const tipo = blocoEl.querySelector('.bloco-tipo').value;
   const campos = blocoEl.querySelector('.bloco-campos');
-  if (tipo === 'texto' || tipo === 'pergunta') {
-    campos.innerHTML = `<textarea class="bloco-texto" placeholder="${tipo === 'pergunta' ? 'Escreva a pergunta' : 'Escreva o texto/instrução'}"></textarea>`;
+  if (tipo === 'texto' || tipo === 'pergunta' || tipo === 'simnao') {
+    campos.innerHTML = `<textarea class="bloco-texto" placeholder="${tipo !== 'texto' ? 'Escreva a pergunta' : 'Escreva o texto/instrução'}"></textarea>`;
   } else if (tipo === 'checklist') {
     campos.innerHTML = `<div class="checklist-itens"><div class="checklist-item-row"><input type="text" class="checklist-item" placeholder="Item do checklist"><button type="button" data-add-checklist-item>+</button></div></div>`;
   } else if (tipo === 'tabela') {
@@ -338,7 +342,7 @@ function abrirFormularioAdhoc(prioridadeIdx) {
     const prazo = wrap.querySelector('.adhoc-prazo').value || null;
     const blocos = [...blocosWrap.querySelectorAll('.bloco-item')].map((el) => {
       const tipo = el.querySelector('.bloco-tipo').value;
-      if (tipo === 'texto' || tipo === 'pergunta') return { tipo, texto: el.querySelector('.bloco-texto').value.trim() };
+      if (tipo === 'texto' || tipo === 'pergunta' || tipo === 'simnao') return { tipo, texto: el.querySelector('.bloco-texto').value.trim() };
       if (tipo === 'checklist') return { tipo, itens: [...el.querySelectorAll('.checklist-item')].map((i) => i.value.trim()).filter(Boolean) };
       if (tipo === 'tabela') return { tipo, colunas: el.querySelector('.tabela-colunas').value.split(',').map((c) => c.trim()).filter(Boolean), linhas_iniciais: Number(el.querySelector('.tabela-linhas').value) || 3 };
       return null;
@@ -349,7 +353,7 @@ function abrirFormularioAdhoc(prioridadeIdx) {
     let exercicioIdBiblioteca = null;
     if (salvarModelo) {
       const { data: novo, error: eb } = await supabase.from('exercicios_biblioteca').insert({
-        titulo, blocos, perguntas: blocos.filter((b) => b.tipo === 'pergunta').map((b) => b.texto), criado_por: user.id,
+        titulo, blocos, perguntas: blocos.filter((b) => b.tipo === 'pergunta' || b.tipo === 'simnao').map((b) => b.texto), criado_por: user.id,
       }).select().single();
       if (eb) { document.getElementById(`adhocMsg-${prioridadeIdx}`).textContent = `Erro ao salvar modelo: ${eb.message}`; return; }
       exercicioIdBiblioteca = novo.id;
