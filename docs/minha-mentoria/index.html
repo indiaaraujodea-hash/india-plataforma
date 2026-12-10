@@ -275,6 +275,24 @@ async function carregar() {
   const idsBiblioteca = (exerciciosAtribuidos || []).filter((ea) => ea.exercicio_id).map((ea) => ea.exercicio_id);
   const { data: biblioteca } = idsBiblioteca.length ? await supabase.from('exercicios_biblioteca').select('*').in('id', idsBiblioteca) : { data: [] };
 
+  // Checkpoints do Manual: cada capítulo só abre quando o anterior tem todas as respostas "Sim".
+  const tituloDe = (ea) => { const ex = (biblioteca || []).find((b) => b.id === ea.exercicio_id); return ea.titulo_adhoc || (ex ? ex.titulo : ''); };
+  const blocosDe = (ea) => { const ex = (biblioteca || []).find((b) => b.id === ea.exercicio_id); return ea.blocos_adhoc || (ex && ex.blocos && ex.blocos.length ? ex.blocos : null); };
+  const capituloDe = (ea) => { const m = tituloDe(ea).match(/^Checkpoint · Capítulo (\d+)/); return m ? Number(m[1]) : null; };
+  const checkpointAprovado = (ea) => {
+    const blocos = blocosDe(ea) || [];
+    const resp = (ea.resposta && ea.resposta.blocos_respostas) || [];
+    const idx = blocos.map((b, i) => (b.tipo === 'simnao' ? i : -1)).filter((i) => i >= 0);
+    return idx.length > 0 && idx.every((i) => resp[i] === 'sim');
+  };
+  const checkpointBloqueado = (ea) => {
+    const n = capituloDe(ea);
+    if (!n || n === 1) return false;
+    const anteriores = (exerciciosAtribuidos || []).filter((e) => capituloDe(e) === n - 1);
+    return !anteriores.some(checkpointAprovado);
+  };
+  (exerciciosAtribuidos || []).sort((a, b) => (capituloDe(a) || 0) - (capituloDe(b) || 0));
+
   document.getElementById('exerciciosWrap').innerHTML = (exerciciosAtribuidos && exerciciosAtribuidos.length)
     ? exerciciosAtribuidos.map((ea) => {
         const exercicio = (biblioteca || []).find((b) => b.id === ea.exercicio_id);
@@ -282,6 +300,13 @@ async function carregar() {
         const titulo = ea.titulo_adhoc || (exercicio ? exercicio.titulo : '');
         const resposta = ea.resposta || {};
         const concluido = !!resposta.concluido;
+        if (checkpointBloqueado(ea)) {
+          return `
+          <div class="exercicio-card" data-atribuicao="${ea.id}" style="opacity:.6">
+            <div class="topo"><b>🔒 ${titulo}</b><span class="badge-status pendente">bloqueado</span></div>
+            <p class="small" style="margin-top:6px">Este checkpoint abre quando todas as respostas do Capítulo ${capituloDe(ea) - 1} estiverem marcadas como Sim.</p>
+          </div>`;
+        }
         return `
           <div class="exercicio-card" data-atribuicao="${ea.id}">
             <div class="topo"><b>${titulo}</b><span class="badge-status ${concluido ? 'concluido' : 'pendente'}">${concluido ? 'concluído' : `prazo ${fmtData(ea.prazo)}`}</span></div>
@@ -314,6 +339,15 @@ async function carregar() {
       }
       const { error } = await supabase.from('mentoria_exercicios_atribuidos').update({ resposta: novaResposta, respondido_em: new Date().toISOString() }).eq('id', ea.id);
       document.getElementById(`msgExercicio-${ea.id}`).textContent = error ? `Erro: ${error.message}` : 'Resposta salva.';
+      if (!error && capituloDe(ea)) {
+        ea.resposta = novaResposta;
+        if (checkpointAprovado(ea)) {
+          document.getElementById(`msgExercicio-${ea.id}`).textContent = 'Resposta salva. Todas Sim: o próximo capítulo foi liberado.';
+          setTimeout(() => location.reload(), 1200);
+        } else {
+          document.getElementById(`msgExercicio-${ea.id}`).textContent = 'Resposta salva. Quando todas estiverem Sim, o próximo capítulo abre.';
+        }
+      }
     });
   });
 
