@@ -87,7 +87,7 @@
 }
 /* card Mentoria: foto e texto no mesmo bege do fundo da foto */
 .product-card.mentoria{background:#e9e0d6}
-/* card Aulas: animação da roda em loop (os vídeos das aulas ficam na página /aulas) */
+/* card Café, Clínica & Negócios: animação da roda em loop */
 .product-card .photo.p7{background:#ececea;position:relative;overflow:hidden;align-items:stretch;justify-content:stretch}
 .product-card .photo.p7 .video-card{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%}
 /* mesma grade vertical nos 3 cards: cada linha (etiqueta/título/texto/lista)
@@ -106,6 +106,7 @@
 .product-card.fortalecer .cta{background:var(--ink-green2,#1f4a3a)}
 .product-card .photo.p10{background-image:url('../assets/img/rede-fortalecer-card.jpg');background-position:50% 22%}
 .product-card .photo.p9{background-image:url('../assets/img/cafe/caneca-card.jpg');background-position:center}
+.product-card .photo.p11{background-image:url('../assets/img/aulas-card.jpg');background-position:50% 60%}
 /* card Mentoria: nome e botão em destaque */
 .product-card.mentoria h3{font-size:28px}
 .product-card.mentoria .cta{font-size:16px}
@@ -183,14 +184,7 @@
     </div>
 
     <div class="product-card aulas">
-      <div class="photo p7">
-        <video class="video-card" poster="../assets/img/aulas-roda-poster.jpg"
-               autoplay muted loop playsinline preload="metadata"
-               aria-label="Ilustração de um grupo de pessoas conversando em roda">
-          <source src="../assets/video/aulas-roda.mp4" type="video/mp4">
-          <source src="../assets/video/aulas-roda.webm" type="video/webm">
-        </video>
-      </div>
+      <div class="photo p11" role="img" aria-label="Caderno aberto com caneta dourada, xícara de café e plantas sobre a mesa, à luz da janela"></div>
       <div class="body">
         <div class="kicker">Aprender</div>
         <h3>Aulas</h3>
@@ -208,7 +202,14 @@
     </div>
 
     <div class="product-card evento" id="cafe">
-      <div class="photo p9" role="img" aria-label="Caneca do Café, Clínica &amp; Negócios sobre a mesa"></div>
+      <div class="photo p7">
+        <video class="video-card" poster="../assets/img/aulas-roda-poster.jpg"
+               autoplay muted loop playsinline preload="metadata"
+               aria-label="Ilustração de um grupo de pessoas conversando em roda">
+          <source src="../assets/video/aulas-roda.mp4" type="video/mp4">
+          <source src="../assets/video/aulas-roda.webm" type="video/webm">
+        </video>
+      </div>
       <div class="body">
         <div class="kicker">Encontrar</div>
         <h3>Café, Clínica &amp; Negócios</h3>
